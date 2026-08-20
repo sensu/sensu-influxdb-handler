@@ -195,16 +195,16 @@ func checkArgs(event *corev2.Event) error {
 			keys = append(keys, key)
 		}
 
-		return fmt.Errorf("--precision must be one of: %v\n", keys)
+		return fmt.Errorf("--precision must be one of: %v", keys)
 	}
 	if len(config.Addr) == 0 {
-		return errors.New("--address must be provided\n")
+		return errors.New("--address must be provided")
 	}
 	if len(config.Bucket) > 0 && len(config.DbName) > 0 {
-		return errors.New("Cannot set both --bucket and --dbName\n")
+		return errors.New("cannot set both --bucket and --dbName")
 	}
 	if len(config.Bucket) == 0 && len(config.DbName) == 0 {
-		return errors.New("Must specify either --bucket or --dbName\n")
+		return errors.New("must specify either --bucket or --dbName")
 	}
 
 	if len(config.Bucket) == 0 {
